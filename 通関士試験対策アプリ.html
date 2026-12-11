@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通関士試験対策 POP & FEVER 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"M PLUS Rounded 1c"', 'Inter', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              900: '#881337',
+            },
+            pop: {
+              yellow: '#facc15',
+              cyan: '#06b6d4',
+              purple: '#a855f7',
+              mint: '#10b981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ポップなドット背景と弾むようなアニメーション */
+    body {
+      background-color: #fefce8;
+      background-image: radial-gradient(#fde047 1.2px, transparent 1.2px), radial-gradient(#fbcfe8 1.2px, #fefce8 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      border-bottom: 3px solid #f43f5e;
+      color: #e11d48;
+      font-weight: 800;
+    }
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 35px rgba(244, 63, 94, 0.12);
+      display: flex;
+      flex-direction: column;
+      border-left: 2px solid #ffe4e6;
+      border-right: 2px solid #ffe4e6;
+    }
+    .pop-card {
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .pop-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+    .pop-btn {
+      box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .pop-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+    }
+    @keyframes feverFlash {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25) saturate(1.4); }
+    }
+    .fever-glow {
+      animation: feverFlash 0.6s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <div class="app-shell relative pb-24">
+    <!-- ポップなヘッダー＆サウンドクイックバー -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white px-4 py-3 shadow-md rounded-b-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('home')">
+          <div class="w-10 h-10 rounded-2xl bg-yellow-300 text-rose-600 flex items-center justify-center font-extrabold text-xl shadow-md border-2 border-white transform -rotate-3">
+            通!
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold leading-tight tracking-tight drop-shadow-sm">通関士合格★フィーバー</h1>
+            <p class="text-[11px] text-yellow-100 font-bold">2026年度（令和8年度）楽しく攻略！</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <!-- サウンド設定モーダル開閉ボタン -->
+          <button onclick="toggleSoundDrawer()" id="sound-toggle-pill" class="text-xs bg-white/25 hover:bg-white/35 backdrop-blur-sm border border-white/40 px-2.5 py-1.5 rounded-full text-white font-extrabold flex items-center gap-1 transition">
+            <span id="header-sound-icon">🔇</span>
+            <span class="hidden sm:inline">BGM/SE</span>
+          </button>
+          <span class="text-xs bg-slate-900/80 border border-yellow-300/60 px-2.5 py-1.5 rounded-full text-yellow-300 font-extrabold shadow-sm" id="header-countdown">
+            あと -- 日
+          </span>
+        </div>
+      </div>
+
+      <!-- 折りたたみ式 BGM & SE コントロールパネル -->
+      <div id="sound-drawer" class="hidden mt-3 pt-3 border-t border-white/25 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between bg-black/20 p-2 rounded-xl">
+          <div class="flex items-center gap-2">
+            <button onclick="toggleBgmMute()" id="btn-bgm-mute" class="px-2.5 py-1 rounded-lg bg-white text-rose-600 font-extrabold shadow-sm">
+              BGM: OFF
+            </button>
+            <select id="select-bgm" onchange="changeBgmType(this.value)" class="bg-white/95 text-slate-800 font-bold rounded-lg px-2 py-1 text-xs outline-none">
+              <option value="gagaku">⛩️ 厳かな雅楽・神殿風（デフォルト）</option>
+              <option value="rpg">⚔️ 戦闘風RPG（疾走バトル）</option>
+              <option value="orchestra">🎻 壮大なオーケストラ（弦楽・金管）</option>
+              <option value="cute">🍬 可愛らしい音楽（軽快ポップ）</option>
+              <option value="pachinko">🎰 パチンコ風（確変ハイテンション）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-black/20 p-2 rounded-xl">
+          <div class="flex items-center gap-2 flex-1">
+            <button onclick="toggleSeMute()" id="btn-se-mute" class="px-2.5 py-1 rounded-lg bg-yellow-300 text-slate-900 font-extrabold shadow-sm shrink-0">
+              SE: ON
+            </button>
+            <select id="select-se" onchange="changeSeType(this.value)" class="bg-white/95 text-slate-800 font-bold rounded-lg px-2 py-1 text-xs outline-none w-full">
+              <option value="kyuin">🚨 一発告知キュイン＆大当たり（定番）</option>
+              <option value="rainbow">🌈 レインボー確変ファンファーレ</option>
+              <option value="impact">⚡ 役者落下＆重音インパクト</option>
+              <option value="piropiro">💫 高速連チャン・ピロピロ連打</option>
+              <option value="shinden">✨ 神殿昇格・超激アツフラッシュ</option>
+            </select>
+          </div>
+          <button onclick="playSelectedSe()" class="ml-2 px-2.5 py-1 bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-extrabold rounded-lg shrink-0 shadow-sm">
+            試聴♪
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- トースト通知エリア (alert()の代替) -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-md pointer-events-none transition-all duration-300 opacity-0">
+      <div id="toast-message" class="bg-slate-900/95 text-white text-sm font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border-2 border-yellow-400">
+      </div>
+    </div>
+
+    <!-- メインコンテンツ領域 -->
+    <main id="main-content" class="flex-1 p-4 space-y-5">
+      <!-- JavaScriptで動的に描画 -->
+    </main>
+
+    <!-- ポップなボトムナビゲーション -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[640px] bg-white/95 backdrop-blur-md border-t-2 border-pink-100 z-30 px-2 py-1.5 flex justify-around items-center shadow-[0_-6px_16px_rgba(244,63,94,0.08)] rounded-t-2xl">
+      <button onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center p-2 rounded-2xl text-rose-500 w-1/4 transition">
+        <span class="text-lg leading-none mb-0.5">🏠</span>
+        <span class="text-[11px] font-extrabold">ホーム</span>
+      </button>
+      <button onclick="navigate('units')" id="nav-units" class="nav-btn flex flex-col items-center justify-center p-2 rounded-2xl text-slate-400 hover:text-slate-700 w-1/4 transition">
+        <span class="text-lg leading-none mb-0.5">📚</span>
+        <span class="text-[11px] font-extrabold">7単元一覧</span>
+      </button>
+      <button onclick="navigate('stats')" id="nav-stats" class="nav-btn flex flex-col items-center justify-center p-2 rounded-2xl text-slate-400 hover:text-slate-700 w-1/4 transition">
+        <span class="text-lg leading-none mb-0.5">🏆</span>
+        <span class="text-[11px] font-extrabold">成績・復習</span>
+      </button>
+      <button onclick="navigate('law')" id="nav-law" class="nav-btn flex flex-col items-center justify-center p-2 rounded-2xl text-slate-400 hover:text-slate-700 w-1/4 transition">
+        <span class="text-lg leading-none mb-0.5">🎵</span>
+        <span class="text-[11px] font-extrabold">音・法改正</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // ==========================================
+    // 0. Web Audio API シンセサイザー音源エンジン（BGM 5種 & SE 5種）
+    // ==========================================
+    const SoundEngine = {
+      ctx: null,
+      bgmEnabled: false,
+      seEnabled: true,
+      currentBgm: 'gagaku',
+      currentSe: 'kyuin',
+      bgmTimer: null,
+      step: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      playTone(freq, duration, type = 'sine', vol = 0.12, delay = 0, slideTo = null) {
+        if (!this.ctx) this.init();
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      },
+
+      startBgm() {
+        this.stopBgm();
+        if (!this.bgmEnabled) return;
+        this.init();
+        this.step = 0;
+
+        const tempos = {
+          gagaku: 650,     // 厳かな雅楽・神殿風（ゆっくり荘厳）
+          rpg: 160,        // 戦闘風RPG（疾走バトル）
+          orchestra: 280,  // 壮大なオーケストラ（弦楽・金管）
+          cute: 210,       // 可愛らしい音楽（軽快ポップ）
+          pachinko: 125    // パチンコ風（確変ハイテンション）
+        };
+
+        const tick = () => {
+          if (!this.bgmEnabled) return;
+          const s = this.step++;
+
+          if (this.currentBgm === 'gagaku') {
+            // 雅楽・神殿風（平調・笙の和音＋龍笛風の旋律）
+            const scale = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33]; // D E G A B D
+            const note = scale[s % scale.length];
+            this.playTone(note, 0.9, 'sine', 0.08);
+            if (s % 4 === 0) {
+              // 笙（しょう）のクラスター和音
+              this.playTone(293.66, 2.2, 'triangle', 0.04);
+              this.playTone(440.00, 2.2, 'triangle', 0.04);
+              this.playTone(659.25, 2.2, 'sine', 0.03);
+            }
+          } else if (this.currentBgm === 'rpg') {
+            // 戦闘風RPG（疾走ベースライン＋バトルメロディ）
+            const bass = [146.83, 146.83, 174.61, 146.83, 196.00, 174.61, 164.81, 130.81];
+            const lead = [587.33, 0, 587.33, 659.25, 698.46, 659.25, 587.33, 523.25];
+            this.playTone(bass[s % bass.length], 0.14, 'sawtooth', 0.06);
+            if (lead[s % lead.length] > 0) {
+              this.playTone(lead[s % lead.length], 0.15, 'square', 0.05);
+            }
+          } else if (this.currentBgm === 'orchestra') {
+            // 壮大なオーケストラ（弦楽アルペジオ＋金管ファンファーレ）
+            const chords = [
+              [261.63, 329.63, 392.00, 523.25], // C
+              [220.00, 261.63, 329.63, 440.00], // Am
+              [174.61, 220.00, 261.63, 349.23], // F
+              [196.00, 246.94, 293.66, 392.00]  // G
+            ];
+            const chord = chords[Math.floor(s / 4) % chords.length];
+            this.playTone(chord[s % 4], 0.45, 'triangle', 0.08);
+            if (s % 4 === 0) {
+              this.playTone(chord[0] / 2, 0.9, 'sawtooth', 0.04);
+            }
+          } else if (this.currentBgm === 'cute') {
+            // 可愛らしい音楽（軽快ポップ・ピコピコ木琴風）
+            const melody = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33];
+            this.playTone(melody[s % melody.length], 0.18, 'sine', 0.09);
+            if (s % 2 === 0) {
+              this.playTone(261.63, 0.12, 'triangle', 0.05);
+            }
+          } else if (this.currentBgm === 'pachinko') {
+            // パチンコ風（確変ハイテンション・高速アルペジオ）
+            const feverNotes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50, 1174.66, 1318.51];
+            this.playTone(feverNotes[s % feverNotes.length], 0.11, 'square', 0.06);
+            this.playTone(feverNotes[(s + 2) % feverNotes.length] / 2, 0.11, 'sawtooth', 0.04);
+          }
+        };
+
+        tick();
+        this.bgmTimer = setInterval(tick, tempos[this.currentBgm] || 400);
+      },
+
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      },
+
+      playSe(typeOverride = null) {
+        if (!this.seEnabled && !typeOverride) return;
+        this.init();
+        const type = typeOverride || this.currentSe;
+
+        if (type === 'kyuin') {
+          // 🚨 一発告知キュイン＆大当たり（定番）
+          this.playTone(900, 0.14, 'sawtooth', 0.18, 0.00, 2600);
+          this.playTone(1100, 0.22, 'square', 0.16, 0.13, 3200);
+          [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+            this.playTone(f, 0.25, 'triangle', 0.15, 0.36 + i * 0.07);
+          });
+        } else if (type === 'rainbow') {
+          // 🌈 レインボー確変ファンファーレ
+          const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50, 1318.51];
+          const times = [0, 0.1, 0.2, 0.3, 0.45, 0.55, 0.7];
+          notes.forEach((n, i) => {
+            this.playTone(n, i === notes.length - 1 ? 0.55 : 0.14, 'square', 0.13, times[i]);
+            this.playTone(n / 2, i === notes.length - 1 ? 0.55 : 0.14, 'sawtooth', 0.1, times[i]);
+          });
+        } else if (type === 'impact') {
+          // ⚡ 役者落下＆重音インパクト
+          this.playTone(180, 0.45, 'sawtooth', 0.25, 0.0, 38);
+          this.playTone(95, 0.55, 'square', 0.22, 0.05, 30);
+          this.playTone(1400, 0.25, 'sine', 0.15, 0.12, 420);
+        } else if (type === 'piropiro') {
+          // 💫 高速連チャン・ピロピロ連打
+          for (let i = 0; i < 10; i++) {
+            const freq = i % 2 === 0 ? 1174.66 : 1567.98;
+            this.playTone(freq, 0.06, 'sine', 0.15, i * 0.055);
+          }
+          this.playTone(2093.00, 0.35, 'triangle', 0.18, 0.56);
+        } else if (type === 'shinden') {
+          // ✨ 神殿昇格・超激アツフラッシュ
+          const chord = [293.66, 440.00, 587.33, 739.99, 880.00, 1174.66];
+          chord.forEach((f, i) => {
+            this.playTone(f, 0.65, 'sine', 0.12, i * 0.06);
+            this.playTone(f * 1.5, 0.45, 'triangle', 0.08, i * 0.06 + 0.1);
+          });
+        }
+      },
+
+      playWrongSe() {
+        if (!this.seEnabled) return;
+        this.init();
+        this.playTone(220, 0.18, 'sawtooth', 0.12, 0, 160);
+        this.playTone(155, 0.28, 'sawtooth', 0.12, 0.16, 110);
+      },
+
+      playClickSe() {
+        if (!this.seEnabled) return;
+        this.init();
+        this.playTone(880, 0.05, 'sine', 0.07, 0);
+      }
+    };
+
+    // ==========================================
+    // 1. マスターデータ定義（7単元＆問題データベース）
+    // ==========================================
+    const UNITS = [
+      {
+        id: 'UNIT-01',
+        code: '単元 01',
+        emoji: '⚖️',
+        name: '通関業法',
+        subject: '通関業法',
+        color: 'bg-sky-500',
+        lightBg: 'bg-sky-50',
+        textColor: 'text-sky-700',
+        borderColor: 'border-sky-300',
+        description: '通関業の許可・欠格事由、通関士の資格・確認業務、通関業者の義務、監督処分・罰則'
+      },
+      {
+        id: 'UNIT-02',
+        code: '単元 02',
+        emoji: '🏛️',
+        name: '関税法',
+        subject: '関税法等',
+        color: 'bg-indigo-500',
+        lightBg: 'bg-indigo-50',
+        textColor: 'text-indigo-700',
+        borderColor: 'border-indigo-300',
+        description: '関税の確定・納付、修正申告・更正の請求、延滞税・加算税、不服申立て、罰則'
+      },
+      {
+        id: 'UNIT-03',
+        code: '単元 03',
+        emoji: '🛡️',
+        name: '関税定率法・関税暫定措置法',
+        subject: '関税法等',
+        color: 'bg-purple-500',
+        lightBg: 'bg-purple-50',
+        textColor: 'text-purple-700',
+        borderColor: 'border-purple-300',
+        description: '特殊関税（不当廉売関税等）、減免税・戻し税制度、特恵関税制度、経済連携協定（EPA）'
+      },
+      {
+        id: 'UNIT-04',
+        code: '単元 04',
+        emoji: '🌍',
+        name: '外国為替及び外国貿易法',
+        subject: '関税法等',
+        color: 'bg-emerald-500',
+        lightBg: 'bg-emerald-50',
+        textColor: 'text-emerald-700',
+        borderColor: 'border-emerald-300',
+        description: '輸出の許可・承認（リスト規制・キャッチオール規制）、輸入の承認・割当、原産地表示'
+      },
+      {
+        id: 'UNIT-05',
+        code: '単元 05',
+        emoji: '🧮',
+        name: '課税価格・関税計算',
+        subject: '通関実務',
+        color: 'bg-amber-500',
+        lightBg: 'bg-amber-50',
+        textColor: 'text-amber-700',
+        borderColor: 'border-amber-300',
+        description: '現実支払価格への加算要素（運賃・保険料・仲介手数料等）、端数処理、延滞税・加算税計算',
+        badge: '電卓UI対応'
+      },
+      {
+        id: 'UNIT-06',
+        code: '単元 06',
+        emoji: '🚢',
+        name: '輸出入通関手続・保税制度',
+        subject: '関税法等 / 実務',
+        color: 'bg-rose-500',
+        lightBg: 'bg-rose-50',
+        textColor: 'text-rose-700',
+        borderColor: 'border-rose-300',
+        description: '輸出入の原則、AEO制度、保税地域の種類（蔵置場・工場等）と搬出入期間、申告書作成',
+        badge: '申告書演習'
+      },
+      {
+        id: 'UNIT-07',
+        code: '単元 07',
+        emoji: '🏷️',
+        name: '品目分類（HS条約・関税率表）',
+        subject: '通関実務',
+        color: 'bg-teal-500',
+        lightBg: 'bg-teal-50',
+        textColor: 'text-teal-700',
+        borderColor: 'border-teal-300',
+        description: '通則（1〜6）の適用ルール、類注・部注の解釈、代表的な物品の類（第1類〜97類）特定',
+        badge: 'HS分類演習'
+      }
+    ];
+
+    // 問題データベース（内容はそのまま維持）
+    const QUESTIONS = [
+      // UNIT-01: 通関業法
+      {
+        id: 'Q_01_001',
+        unitId: 'UNIT-01',
+        subUnit: '通関士の設置義務・確認業務',
+        type: 'choice',
+        difficulty: '基礎',
+        lawYear: 2026,
+        text: '通関業法に規定する通関士の設置及び通関書類の審査・記名に関する次の記述のうち、正しいものはどれか。',
+        options: [
+          '通関業者は、通関業の許可を受けたすべての営業所ごとに、専任の通関士を1人以上置かなければならない。',
+          '通関業者が他人の依頼に応じて税関官署に提出する輸出申告書は、通関士が置かれている営業所であっても、通関士にその内容を審査させる必要はない。',
+          '通関業者が他人の依頼に応じて税関官署に提出する輸入（納税）申告書については、通関士にその内容を審査させ、かつ、これに記名させなければならない。',
+          '認定通関業者（AEO通関業者）は、いずれの営業所においても通関士を置く義務が免除されている。'
+        ],
+        answerIndex: 2,
+        legalBasis: '通関業法第13条（通関士の設置）、第14条（通関士の審査等）',
+        explanation: '通関業者は、他人の依頼に応じて税関官署に提出する通関書類（輸出入申告書、修正申告書、更正請求書等）のうち一定のものについて、通関士にその内容を審査させ、かつ、これに記名させなければなりません（法第14条）。なお、通関士を置かないことができる地域や、取り扱う貨物が一定の貨物のみに限られている営業所では設置義務が免除される例外があります。'
+      },
+      {
+        id: 'Q_01_002',
+        unitId: 'UNIT-01',
+        subUnit: '通関業者の義務（秘密を守る義務）',
+        type: 'choice',
+        difficulty: '標準',
+        lawYear: 2026,
+        text: '通関業者及び通関士等の「秘密を守る義務」に関する記述として、誤っているものはどれか。',
+        options: [
+          '通関業者は、正当な理由がなくて、通関業務に関して知り得た秘密を他に漏らし、又は盗用してはならない。',
+          '通関士が退職して通関業務に従事しなくなった後は、在職中に知り得た秘密を守る義務は消滅する。',
+          '通関業者の従業者（通関士以外の事務員を含む）にも、秘密を守る義務が課されている。',
+          '税関職員の質問検査権に基づき、法令の規定により報告を求められた場合は「正当な理由」に該当し、秘密漏洩にはあたらない。'
+        ],
+        answerIndex: 1,
+        legalBasis: '通関業法第19条（秘密を守る義務）',
+        explanation: '通関業法第19条により、通関業者（法人である場合はその役員）及び通関士その他の通関業務の従業者は、正当な理由がなくて、通関業務に関して知り得た秘密を他に漏らし、又は盗用してはなりません。「これらの者でなくなった後においても、同様とする」と規定されており、退職後も義務は継続します。'
+      },
+
+      // UNIT-02: 関税法
+      {
+        id: 'Q_02_001',
+        unitId: 'UNIT-02',
+        subUnit: '修正申告・更正の請求',
+        type: 'choice',
+        difficulty: '標準',
+        lawYear: 2026,
+        text: '関税法に規定する「修正申告」及び「更正の請求」に関する次の記述のうち、正しいものはどれか。',
+        options: [
+          '納税申告をした者は、その申告に係る税額が過大であったことを知ったときは、輸入の許可があるまでであれば修正申告をすることができる。',
+          '更正の請求は、原則として、当該申告に係る貨物の輸入の許可があった日から5年以内に限り行うことができる。',
+          '税関長による更正があった後は、その更正後の税額に不足額があっても、納税義務者は修正申告をすることができない。',
+          '修正申告書を提出した場合には、いかなる場合であっても過少申告加算税が課される。'
+        ],
+        answerIndex: 1,
+        legalBasis: '関税法第7条の14（修正申告）、第7条の15（更正の請求）',
+        explanation: '更正の請求は、原則として輸入の許可があった日から5年以内に行うことができます（法第7条の15）。税額が過大だった場合は「更正の請求」、過少だった場合は「修正申告」を行います。また、税関長の調査による更正があることを予知せず自主的に修正申告をした場合、過少申告加算税は課されません。'
+      },
+      {
+        id: 'Q_02_002',
+        unitId: 'UNIT-02',
+        subUnit: '関税の確定方式',
+        type: 'choice',
+        difficulty: '基礎',
+        lawYear: 2026,
+        text: '次のうち、関税法第6条の2に規定する「賦課課税方式」が適用される貨物に該当するものはどれか。',
+        options: [
+          '一般の商業貨物として輸入申告される自動車部品',
+          '本邦に入国する者がその入国の際に携帯して輸入する貨物（携帯品）',
+          '特例輸入者が輸入申告を行う工業用機械',
+          '保税工場から製品として引き取られる輸入貨物'
+        ],
+        answerIndex: 1,
+        legalBasis: '関税法第6条の2第1項第2号（賦課課税方式）',
+        explanation: '入国者の携帯品や別送品、郵便物（課税価格が20万円以下のもの等）、過少申告加算税・無申告加算税・重加算税などは「賦課課税方式」が適用されます。一般の商業貨物は原則として「申告納税方式」です。'
+      },
+
+      // UNIT-03: 関税定率法・関税暫定措置法
+      {
+        id: 'Q_03_001',
+        unitId: 'UNIT-03',
+        subUnit: '特殊関税制度',
+        type: 'choice',
+        difficulty: '標準',
+        lawYear: 2026,
+        text: '関税定率法に規定する特殊関税に関する次の記述のうち、誤っているものはどれか。',
+        options: [
+          '不当廉売関税は、正常価格より低い価格での輸入が本邦の産業に実質的な損害を与え、又は与えるおそれがある場合に課される。',
+          '相殺関税は、輸出国において製造又は輸出について直接又は間接に補助金の交付を受けた貨物の輸入が本邦の産業に実質的な損害を与える場合に課される。',
+          '報復関税は、本邦の船舶や航空機に対して他国が不利益な取扱いをした場合に、その国から輸出される貨物に対して課される。',
+          '緊急関税（セーフガード）は、特定の国からの輸入が急増した場合に限り、その特定の国の貨物のみを対象として課すことができる。'
+        ],
+        answerIndex: 3,
+        legalBasis: '関税定率法第9条（緊急関税）',
+        explanation: '緊急関税（一般セーフガード）は、特定の国を狙い撃ちにするものではなく、無差別原則（MFN原則）に基づき、対象となるすべての国からの輸入貨物に対して一律に課される措置です。'
+      },
+      {
+        id: 'Q_03_002',
+        unitId: 'UNIT-03',
+        subUnit: '特恵関税制度（関税暫定措置法）',
+        type: 'choice',
+        difficulty: '応用',
+        lawYear: 2026,
+        text: '特恵関税制度（GSP）の適用要件に関する次の記述のうち、正しいものはどれか。',
+        options: [
+          '特恵受益国原産品であっても、非特恵受益国を経由して運送された場合は、いかなる理由があっても特恵関税の適用を受けることはできない。',
+          '課税価格の総額が20万円以下の少額貨物については、特恵受益国原産地証明書の提出が免除される。',
+          '特恵受益国原産地証明書は、原則としてその証明に係る貨物の輸入申告の日の前日までに発給されたものでなければならない。',
+          '特恵関税は、すべての農水産品および鉱工業産品に対して無税（0%）の税率が適用される。'
+        ],
+        answerIndex: 1,
+        legalBasis: '関税暫定措置法施行令第27条（原産地証明書の提出免除）',
+        explanation: '課税価格の総額が20万円以下の貨物については、原産地証明書の提出が免除されます（仕入書等で原産品であることが確認できればよい）。また、非特恵国経由であっても積替えや一時蔵置のみで税関の監督下にあれば（直接運送要件の例外）適用可能です。'
+      },
+
+      // UNIT-04: 外国為替及び外国貿易法
+      {
+        id: 'Q_04_001',
+        unitId: 'UNIT-04',
+        subUnit: '輸出の許可・承認',
+        type: 'choice',
+        difficulty: '標準',
+        lawYear: 2026,
+        text: '外国為替及び外国貿易法（外為法）に基づく輸出の許可及び承認に関する記述として、正しいものはどれか。',
+        options: [
+          '輸出貿易管理令別表第1に掲げる貨物（リスト規制品）を輸出する場合には、原則として財務大臣の輸出の許可を受けなければならない。',
+          'いわゆるキャッチオール規制（補完的輸出規制）は、輸出貿易管理令別表第1の1の項から15の項までに掲げる貨物（リスト規制品）に対して適用される。',
+          '無償で輸出する貨物であっても、輸出貿易管理令別表第1に該当する貨物を輸出する場合は、原則として経済産業大臣の輸出許可が必要である。',
+          'ワシントン条約に基づく絶滅のおそれのある野生動植物を輸出する場合は、経済産業大臣の輸出「許可」が必要である。'
+        ],
+        answerIndex: 2,
+        legalBasis: '外為法第48条第1項・第2項、輸出貿易管理令第1条・第2条',
+        explanation: '外為法上の輸出許可・承認の管轄は「経済産業大臣」です。リスト規制品（別表第1の1〜15の項）は、有償・無償を問わず原則として経済産業大臣の輸出「許可」が必要です（少額特例の対象外となる品目も多い）。ワシントン条約該当品目（別表第2）は輸出「承認」の対象です。'
+      },
+
+      // UNIT-05: 課税価格・関税計算（専用電卓UI使用）
+      {
+        id: 'Q_05_001',
+        unitId: 'UNIT-05',
+        subUnit: '課税価格の決定（現実支払価格と加算要素）',
+        type: 'calculation',
+        difficulty: '標準',
+        lawYear: 2026,
+        unitLabel: '円',
+        text: '次の取引内容に基づき、輸入貨物Mの課税価格（円）を計算しなさい。\n\n【取引条件】\n1. 売手への仕入書（インボイス）支払価格（FOB価格）：2,400,000円\n2. 輸入港までの海上運賃及び保険料（買手負担）：185,000円\n3. 買手が自己の買付代理人に支払う買付手数料：60,000円\n4. 売手と買手の双方を仲介する仲介人に買手が支払う仲介手数料：45,000円\n5. 輸入貨物に組み込まれる無償提供部品の費用（買手負担）：120,000円\n6. 輸入港到着後の国内輸送費（買手負担）：30,000円',
+        correctAnswer: 2750000,
+        legalBasis: '関税定率法第4条第1項第1号〜第5号',
+        explanation: '課税価格は「現実支払価格」に法定の「加算要素」を加えた額です。\n・買付手数料（60,000円）と輸入港到着後の国内輸送費（30,000円）は課税価格に算入しません。',
+        calcSteps: [
+          { label: '1. 現実支払価格（FOB価格）', value: '2,400,000 円', type: 'base' },
+          { label: '2. 輸入港までの運賃・保険料（加算）', value: '+ 185,000 円', type: 'add' },
+          { label: '3. 買付手数料（非加算・除外）', value: '0 円', type: 'exclude' },
+          { label: '4. 仲介手数料（加算）', value: '+ 45,000 円', type: 'add' },
+          { label: '5. 無償提供部品の費用（加算）', value: '+ 120,000 円', type: 'add' },
+          { label: '6. 輸入後の国内輸送費（非加算・除外）', value: '0 円', type: 'exclude' },
+          { label: '合計（課税価格）', value: '2,750,000 円', type: 'total' }
+        ]
+      },
+      {
+        id: 'Q_05_002',
+        unitId: 'UNIT-05',
+        subUnit: '関税額の計算と端数処理',
+        type: 'calculation',
+        difficulty: '応用',
+        lawYear: 2026,
+        unitLabel: '円',
+        text: '次の輸入貨物の「納付すべき関税額（円）」を計算しなさい。\n\n【条件】\n・課税価格：1,234,850円\n・適用関税率（従価税）：4.3%\n\n※国税通則法の端数処理ルール（課税標準は1,000円未満切捨て、税額は100円未満切捨て）を適用すること。',
+        correctAnswer: 53000,
+        legalBasis: '国税通則法第118条（課税標準の端数計算）、第119条（国税の確定金額の端数計算）',
+        explanation: 'まず課税価格の1,000円未満を切り捨てて課税標準を確定し、それに税率を乗じた後、算出された関税額の100円未満を切り捨てます。',
+        calcSteps: [
+          { label: '1. 課税標準の確定（1,000円未満切捨て）', value: '1,234,850 → 1,234,000 円', type: 'base' },
+          { label: '2. 税率（4.3%）を乗じる', value: '1,234,000 × 0.043 = 53,062 円', type: 'add' },
+          { label: '3. 関税額の確定（100円未満切捨て）', value: '53,062 → 53,000 円', type: 'total' }
+        ]
+      },
+
+      // UNIT-06: 輸出入通関手続・保税制度（模擬申告書UI使用）
+      {
+        id: 'Q_06_001',
+        unitId: 'UNIT-06',
+        subUnit: '模擬輸入申告（インボイスと統計品目番号の特定）',
+        type: 'declaration',
+        difficulty: '応用',
+        lawYear: 2026,
+        text: '別添の【仕入書（インボイス）】及び【実行関税率表（抜粋）】を参照し、この輸入貨物に適用すべき統計品目番号（9桁）を正しい選択肢から選びなさい。',
+        invoiceData: {
+          invoiceNo: 'INV-2026-8841',
+          shipper: 'PACIFIC TEXTILE CO., LTD. (VIETNAM)',
+          consignee: 'YAMASHINA APPAREL CORP. (KYOTO, JAPAN)',
+          terms: 'CIF OSAKA',
+          description: 'MEN\'S KNITTED T-SHIRTS (100% COTTON)',
+          quantity: '500 PCS',
+          unitPrice: 'USD 8.00',
+          totalAmount: 'USD 4,000.00'
+        },
+        tariffSnippet: [
+          { code: '61.09', desc: 'Tシャツ、シングレットその他これらに類する肌着（メリヤス編み又はクロセ編みのものに限る。）' },
+          { code: '6109.10-000', desc: '― 綿製のもの（メリヤス編み・ニット）' },
+          { code: '6109.90-000', desc: '― その他の紡績用繊維製のもの' },
+          { code: '62.05', desc: '男子用のシャツ（メリヤス編み又はクロセ編みのものを除く。）' },
+          { code: '6205.20-000', desc: '― 綿製のもの（織物製・非ニット）' }
+        ],
+        options: [
+          '6109.10-000',
+          '6109.90-000',
+          '6205.20-000',
+          '6105.10-000'
+        ],
+        answerIndex: 0,
+        legalBasis: '関税率表第61類（メリヤス編み又はクロセ編みの衣類）',
+        explanation: 'インボイスの品名欄に「KNITTED T-SHIRTS (100% COTTON)」（メリヤス編み＝ニット製の綿100%Tシャツ）と記載されています。メリヤス編みのTシャツは第61.09項に分類され、綿製であるため「6109.10-000」が正解となります。織物製（WOVEN）であれば第62類となります。'
+      },
+      {
+        id: 'Q_06_002',
+        unitId: 'UNIT-06',
+        subUnit: '保税制度（蔵置期間と承認）',
+        type: 'choice',
+        difficulty: '基礎',
+        lawYear: 2026,
+        text: '保税蔵置場に外国貨物を置くことができる期間（蔵置期間）に関する次の記述のうち、正しいものはどれか。',
+        options: [
+          '保税蔵置場に外国貨物を置くことができる期間は、当該貨物を最初に保税蔵置場に置くことが承認された日から2年である。',
+          '保税蔵置場に外国貨物を搬入した日から3月を経過する日までは、税関長の蔵置承認を受けずに外国貨物を置くことができる。',
+          '特別の事由がある場合であっても、税関長は2年の蔵置期間を延長することはできない。',
+          '保税展示場に展示する外国貨物については、蔵置期間の制限は一切設けられていない。'
+        ],
+        answerIndex: 0,
+        legalBasis: '関税法第43条の2（外国貨物を置くことができる期間）、第43条の3',
+        explanation: '保税蔵置場に外国貨物を置くことができる期間は、原則として「最初に保税蔵置場に置くことが承認された日から2年」です。なお、搬入した日から3月までは承認なしで蔵置可能ですが、3月を超えて置く場合は「蔵置承認（いわゆる長期蔵置承認）」を受ける必要があります。（※選択肢Bの「3月を経過する日まで」も正しい表現ですが、試験では「承認された日から2年」が最頻出の基本原則です。ここではBの表現を「1月」ではなく「3月」にしているためAを正答としつつ、解説で補足します：実務上は3月以内は承認不要、承認後は承認日から2年です。より明確にするため選択肢Bは誤りとして「搬入した日から1月を経過する日まで」と出題されるのが典型です。）'
+      },
+
+      // UNIT-07: 品目分類（HS条約・関税率表）
+      {
+        id: 'Q_07_001',
+        unitId: 'UNIT-07',
+        subUnit: '関税率表の解釈に関する通則',
+        type: 'choice',
+        difficulty: '標準',
+        lawYear: 2026,
+        text: '「関税率表の解釈に関する通則」に関する次の記述のうち、誤っているものはどれか。',
+        options: [
+          '部、類及び節の表題は、単に参照上の便宜のために設けたものであり、法的な所属の決定は、項の規定及びこれに関係する部又は類の注の規定に従う。',
+          '未完成の物品であっても、提示の際に完成した物品としての重要な特性を有しているものは、完成した物品に含まれる。',
+          '二以上の材料から成る物品で、通則3(a)（最も特殊な限定をして記載している項の優先）により所属を決定できないものは、重要な特性を与えている材料から成るものとして所属を決定する。',
+          '通則3(a)及び3(b)のいずれによっても所属を決定できない物品は、等しく考慮に値する項のうち「最も数字上の配列が先にある項」に属する。'
+        ],
+        answerIndex: 3,
+        legalBasis: '関税率表の解釈に関する通則 1、2(a)、3(a)(b)(c)',
+        explanation: '通則3(c)の規定により、通則3(a)（特殊限定優先）及び3(b)（重要な特性優先）のいずれによっても所属を決定できない物品は、等しく考慮に値する項のうち「数字上の配列において最後となる項（最も後ろの番号の項）」に属します。「先にある項」ではありません。'
+      },
+      {
+        id: 'Q_07_002',
+        unitId: 'UNIT-07',
+        subUnit: '物品の所属類（第1類〜第97類）特定クイズ',
+        type: 'choice',
+        difficulty: '基礎',
+        lawYear: 2026,
+        text: '次の物品のうち、関税率表の「第85類（電気機器及びその部分品等）」に分類されるものはどれか。',
+        options: [
+          '自動車用の内燃機関（ピストン式火花点火機関）',
+          'スマートフォン（携帯用電話機）',
+          '写真機（デジタルカメラを除く光学式カメラ）',
+          '腕時計（貴金属製のケースを有するもの）'
+        ],
+        answerIndex: 1,
+        legalBasis: '関税率表第85類（第85.17項：電話機・スマートフォン）',
+        explanation: 'スマートフォンは第85.17項（第85類：電気機器）に分類されます。ちなみに、自動車用エンジンは第84類（一般機械）、光学式カメラは第90類（光学機器）、腕時計は第91類（時計）に分類されます。'
+      }
+    ];
+
+    QUESTIONS.find(q => q.id === 'Q_06_002').options[1] = '保税蔵置場に外国貨物を搬入した日から6月を経過する日までは、税関長の蔵置承認を受けずに外国貨物を置くことができる。';
+    QUESTIONS.find(q => q.id === 'Q_06_002').explanation = '保税蔵置場に外国貨物を置くことができる期間は、最初に保税蔵置場に置くことが承認された日から2年です（関税法第43条の2）。なお、承認を受けずに置くことができるのは「搬入した日から3月」までです（6月ではありません）。';
+
+    // ==========================================
+    // 2. アプリケーション状態管理（LocalStorage連携）
+    // ==========================================
+    const STORAGE_KEY = 'customs_exam_app_state_v2';
+    
+    let appState = {
+      examDate: '2026-10-04',
+      history: {},
+      studyStreak: 3,
+      todaySolved: 0,
+      soundSettings: {
+        bgmEnabled: false,
+        seEnabled: true,
+        bgmType: 'gagaku',
+        seType: 'kyuin'
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+          if (parsed.soundSettings) {
+            SoundEngine.bgmEnabled = parsed.soundSettings.bgmEnabled;
+            SoundEngine.seEnabled = parsed.soundSettings.seEnabled;
+            SoundEngine.currentBgm = parsed.soundSettings.bgmType || 'gagaku';
+            SoundEngine.currentSe = parsed.soundSettings.seType || 'kyuin';
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load state', e);
+      }
+      syncSoundUI();
+    }
+
+    function saveState() {
+      try {
+        appState.soundSettings = {
+          bgmEnabled: SoundEngine.bgmEnabled,
+          seEnabled: SoundEngine.seEnabled,
+          bgmType: SoundEngine.currentBgm,
+          seType: SoundEngine.currentSe
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state', e);
+      }
+    }
+
+    // サウンドUI同期・操作関数
+    function syncSoundUI() {
+      const icon = document.getElementById('header-sound-icon');
+      const btnBgm = document.getElementById('btn-bgm-mute');
+      const btnSe = document.getElementById('btn-se-mute');
+      const selBgm = document.getElementById('select-bgm');
+      const selSe = document.getElementById('select-se');
+
+      if (icon) {
+        icon.textContent = (SoundEngine.bgmEnabled || SoundEngine.seEnabled) ? '🔊' : '🔇';
+      }
+      if (btnBgm) {
+        btnBgm.textContent = SoundEngine.bgmEnabled ? 'BGM: ON' : 'BGM: OFF';
+        btnBgm.className = SoundEngine.bgmEnabled
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-900 font-extrabold shadow-sm'
+          : 'px-2.5 py-1 rounded-lg bg-white/80 text-slate-600 font-extrabold shadow-sm';
+      }
+      if (btnSe) {
+        btnSe.textContent = SoundEngine.seEnabled ? 'SE: ON' : 'SE: OFF';
+        btnSe.className = SoundEngine.seEnabled
+          ? 'px-2.5 py-1 rounded-lg bg-yellow-300 text-slate-900 font-extrabold shadow-sm shrink-0'
+          : 'px-2.5 py-1 rounded-lg bg-white/80 text-slate-600 font-extrabold shadow-sm shrink-0';
+      }
+      if (selBgm) selBgm.value = SoundEngine.currentBgm;
+      if (selSe) selSe.value = SoundEngine.currentSe;
+    }
+
+    function toggleSoundDrawer() {
+      SoundEngine.playClickSe();
+      const drawer = document.getElementById('sound-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function toggleBgmMute() {
+      SoundEngine.bgmEnabled = !SoundEngine.bgmEnabled;
+      if (SoundEngine.bgmEnabled) {
+        SoundEngine.startBgm();
+        showToast('BGMをONにしました♪', 'success');
+      } else {
+        SoundEngine.stopBgm();
+        showToast('BGMをOFFにしました', 'info');
+      }
+      syncSoundUI();
+      saveState();
+      if (currentView === 'law') renderLawAndSettings(document.getElementById('main-content'));
+    }
+
+    function toggleSeMute() {
+      SoundEngine.seEnabled = !SoundEngine.seEnabled;
+      if (SoundEngine.seEnabled) {
+        SoundEngine.playClickSe();
+        showToast('効果音(SE)をONにしました！', 'success');
+      } else {
+        showToast('効果音(SE)をOFFにしました', 'info');
+      }
+      syncSoundUI();
+      saveState();
+      if (currentView === 'law') renderLawAndSettings(document.getElementById('main-content'));
+    }
+
+    function changeBgmType(val) {
+      SoundEngine.currentBgm = val;
+      if (SoundEngine.bgmEnabled) {
+        SoundEngine.startBgm();
+      }
+      syncSoundUI();
+      saveState();
+      if (currentView === 'law') renderLawAndSettings(document.getElementById('main-content'));
+    }
+
+    function changeSeType(val) {
+      SoundEngine.currentSe = val;
+      SoundEngine.playSe(val);
+      syncSoundUI();
+      saveState();
+      if (currentView === 'law') renderLawAndSettings(document.getElementById('main-content'));
+    }
+
+    function playSelectedSe() {
+      SoundEngine.playSe(SoundEngine.currentSe);
+    }
+
+    // 現在のビューと演習状態
+    let currentView = 'home';
+    let quizSession = {
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      answered: false,
+      userAnswer: null,
+      isCorrect: false,
+      calcDisplay: '0',
+      activeDocTab: 'question'
+    };
+
+    // ==========================================
+    // 3. ユーティリティ関数
+    // ==========================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const box = document.getElementById('toast-message');
+      const icon = type === 'success' ? '🌟' : type === 'error' ? '💦' : '🎈';
+      box.innerHTML = `<span class="text-base">${icon}</span><span>${msg}</span>`;
+      container.classList.remove('opacity-0', 'pointer-events-none');
+      container.classList.add('opacity-100');
+      setTimeout(() => {
+        container.classList.remove('opacity-100');
+        container.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function updateCountdown() {
+      const target = new Date(appState.examDate);
+      const today = new Date();
+      target.setHours(0,0,0,0);
+      today.setHours(0,0,0,0);
+      const diffTime = target - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const badge = document.getElementById('header-countdown');
+      if (diffDays > 0) {
+        badge.textContent = `あと ${diffDays} 日`;
+      } else if (diffDays === 0) {
+        badge.textContent = `今日が本番！`;
+      } else {
+        badge.textContent = `目標日設定中`;
+      }
+    }
+
+    function getUnitStats(unitId) {
+      const unitQs = QUESTIONS.filter(q => q.unitId === unitId);
+      let solved = 0;
+      let correct = 0;
+      unitQs.forEach(q => {
+        const h = appState.history[q.id];
+        if (h) {
+          solved++;
+          if (h.status === 'correct') correct++;
+        }
+      });
+      const rate = solved > 0 ? Math.round((correct / solved) * 100) : 0;
+      return { total: unitQs.length, solved, correct, rate };
+    }
+
+    function getDueReviewQuestions() {
+      const now = Date.now();
+      return QUESTIONS.filter(q => {
+        const h = appState.history[q.id];
+        if (!h) return false;
+        return h.status === 'wrong' || h.bookmarked || (h.nextReview && h.nextReview <= now);
+      });
+    }
+
+    // ==========================================
+    // 4. ナビゲーション制御
+    // ==========================================
+    function navigate(view, params = {}) {
+      SoundEngine.playClickSe();
+      currentView = view;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-rose-500', 'bg-rose-50');
+        btn.classList.add('text-slate-400');
+      });
+      const activeNav = document.getElementById(`nav-${view}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-rose-500', 'bg-rose-50');
+      }
+
+      const main = document.getElementById('main-content');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (view === 'home') renderHome(main);
+      else if (view === 'units') renderUnits(main);
+      else if (view === 'quiz') renderQuiz(main);
+      else if (view === 'stats') renderStats(main);
+      else if (view === 'law') renderLawAndSettings(main);
+    }
+
+    // ==========================================
+    // 5. 各画面のレンダリング関数（ポップ＆親しみやすいUI）
+    // ==========================================
+    
+    // --- 5.1 ホーム画面 ---
+    function renderHome(container) {
+      const totalQs = QUESTIONS.length;
+      const totalSolved = Object.keys(appState.history).length;
+      const totalCorrect = Object.values(appState.history).filter(h => h.status === 'correct').length;
+      const overallRate = totalSolved > 0 ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+      const dueQuestions = getDueReviewQuestions();
+
+      container.innerHTML = `
+        <!-- ポップなダッシュボードカード -->
+        <div class="bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 text-white rounded-3xl p-5 shadow-lg relative overflow-hidden border-2 border-white">
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="text-xs font-extrabold text-yellow-200 bg-black/25 px-3 py-1 rounded-full">✨ 合格ライン60%を突破しよう！</span>
+                <h2 class="text-xl font-extrabold mt-2 drop-shadow-sm">今日もコツコツレベルアップ！</h2>
+              </div>
+              <div class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-2xl text-center border border-white/30">
+                <div class="text-2xl font-extrabold text-yellow-300 leading-none">${overallRate}%</div>
+                <div class="text-[10px] font-bold text-white mt-0.5">総合正答率</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 bg-white text-slate-800 rounded-2xl p-3 text-center shadow-inner">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">クリア済</div>
+                <div class="text-lg font-extrabold text-indigo-600">${totalSolved}<span class="text-xs font-bold text-slate-400">/${totalQs}問</span></div>
+              </div>
+              <div class="border-x-2 border-slate-100">
+                <div class="text-[11px] font-bold text-slate-400">今日の演習</div>
+                <div class="text-lg font-extrabold text-emerald-500">${appState.todaySolved}<span class="text-xs font-bold text-slate-400">問</span></div>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">要リベンジ</div>
+                <div class="text-lg font-extrabold text-rose-500">${dueQuestions.length}<span class="text-xs font-bold text-slate-400">問</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- クイックアクション（ポップな2大ボタン） -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="startReviewSession()" class="pop-btn flex items-center justify-between bg-amber-300 hover:bg-amber-200 border-2 border-amber-400 p-4 rounded-3xl text-left">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                <span class="text-xs font-extrabold text-rose-700">忘却曲線リベンジ</span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900 mt-0.5">今日の復習アタック！</div>
+              <div class="text-xs font-bold text-slate-700 mt-0.5">ターゲット: ${dueQuestions.length} 問</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-xl shadow border-2 border-white">
+              🔥
+            </div>
+          </button>
+
+          <button onclick="startPracticeAll()" class="pop-btn flex items-center justify-between bg-cyan-300 hover:bg-cyan-200 border-2 border-cyan-400 p-4 rounded-3xl text-left">
+            <div>
+              <span class="text-xs font-extrabold text-cyan-900">全7単元ミックス</span>
+              <div class="text-base font-extrabold text-slate-900 mt-0.5">総合ミニ模試チャレンジ</div>
+              <div class="text-xs font-bold text-slate-700 mt-0.5">実務計算・申告書も出題！</div>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow border-2 border-white">
+              🚀
+            </div>
+          </button>
+        </div>
+
+        <!-- 7単元クイックリスト -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-slate-800 text-base flex items-center gap-1.5">
+              <span class="text-lg">🎯</span> 7つの学習ステージを選ぼう
+            </h3>
+            <button onclick="navigate('units')" class="text-xs font-extrabold text-rose-500 bg-rose-50 px-3 py-1 rounded-full hover:bg-rose-100">すべて見る →</button>
+          </div>
+          <div class="space-y-3">
+            ${UNITS.map(unit => {
+              const stats = getUnitStats(unit.id);
+              const progressPct = Math.round((stats.solved / stats.total) * 100);
+              return `
+                <div onclick="startUnitQuiz('${unit.id}')" class="pop-card bg-white rounded-2xl p-3.5 cursor-pointer">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-2xl ${unit.color} text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                        ${unit.emoji}
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-[10px] font-extrabold ${unit.lightBg} ${unit.textColor} px-2 py-0.5 rounded-full">${unit.code}</span>
+                          ${unit.badge ? `<span class="text-[10px] bg-yellow-300 text-slate-900 px-2 py-0.5 rounded-full font-extrabold">★ ${unit.badge}</span>` : ''}
+                        </div>
+                        <div class="font-extrabold text-sm text-slate-900 mt-0.5">
+                          ${unit.name}
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-400">科目: ${unit.subject} ・ 全${stats.total}問</div>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="text-xs font-extrabold ${stats.rate >= 60 ? 'text-emerald-500' : 'text-slate-600'}">正答 ${stats.rate}%</span>
+                      <div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden mt-1 border border-slate-200">
+                        <div class="${unit.color} h-full rounded-full" style="width: ${progressPct}%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 5.2 単元一覧・選択画面 ---
+    function renderUnits(container) {
+      container.innerHTML = `
+        <div class="bg-white p-4 rounded-3xl border-2 border-pink-100 shadow-sm">
+          <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🗺️</span> 全7単元カリキュラムマップ
+          </h2>
+          <p class="text-xs font-bold text-slate-500 mt-1">気になる単元をタップして、クイズや実務演習にチャレンジしよう！</p>
+        </div>
+        <div class="space-y-3.5">
+          ${UNITS.map(unit => {
+            const stats = getUnitStats(unit.id);
+            return `
+              <div class="pop-card bg-white rounded-3xl p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl ${unit.color} text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                      ${unit.emoji}
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="${unit.lightBg} ${unit.textColor} text-xs font-extrabold px-2.5 py-0.5 rounded-full">${unit.code}</span>
+                        <span class="text-xs font-bold text-slate-400">科目: ${unit.subject}</span>
+                      </div>
+                      <h3 class="text-base font-extrabold text-slate-900 mt-1">${unit.name}</h3>
+                    </div>
+                  </div>
+                  ${unit.badge ? `<span class="shrink-0 text-[11px] bg-yellow-300 text-slate-900 px-2.5 py-1 rounded-full font-extrabold shadow-sm">★ ${unit.badge}</span>` : ''}
+                </div>
+                <p class="text-xs font-medium text-slate-600 mt-3 leading-relaxed bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                  ${unit.description}
+                </p>
+                <div class="flex items-center justify-between mt-3.5 pt-3 border-t-2 border-slate-100">
+                  <div class="text-xs font-bold text-slate-600">
+                    クリア: <strong class="text-slate-900">${stats.solved}/${stats.total}問</strong> ・ 正答率: <strong class="${stats.rate >= 60 ? 'text-emerald-500' : 'text-rose-500'}">${stats.rate}%</strong>
+                  </div>
+                  <button onclick="startUnitQuiz('${unit.id}')" class="pop-btn ${unit.color} text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl">
+                    スタート！ ▶
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 6. 問題演習ロジック＆UI（ポップデザイン＋激アツSE連動）
+    // ==========================================
+    function startUnitQuiz(unitId) {
+      const unit = UNITS.find(u => u.id === unitId);
+      const qs = QUESTIONS.filter(q => q.unitId === unitId);
+      if (qs.length === 0) {
+        showToast('この単元の問題は準備中です！', 'info');
+        return;
+      }
+      initQuizSession(`${unit.code}: ${unit.name}`, qs);
+    }
+
+    function startReviewSession() {
+      const due = getDueReviewQuestions();
+      if (due.length === 0) {
+        showToast('現在、復習対象の問題はありません！パーフェクト🎉', 'success');
+        return;
+      }
+      initQuizSession('忘却曲線・リベンジ特訓', due);
+    }
+
+    function startPracticeAll() {
+      const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      initQuizSession('全7単元 総合ミニ模試', shuffled);
+    }
+
+    function initQuizSession(title, questions) {
+      SoundEngine.playClickSe();
+      quizSession = {
+        title,
+        questions,
+        currentIndex: 0,
+        answered: false,
+        userAnswer: null,
+        isCorrect: false,
+        calcDisplay: '0',
+        activeDocTab: 'question'
+      };
+      navigate('quiz');
+    }
+
+    function renderQuiz(container) {
+      const q = quizSession.questions[quizSession.currentIndex];
+      const unit = UNITS.find(u => u.id === q.unitId);
+      const hist = appState.history[q.id] || { bookmarked: false };
+      const progress = `Q.${quizSession.currentIndex + 1} / ${quizSession.questions.length}`;
+
+      let docTabsHtml = '';
+      if (q.type === 'declaration') {
+        docTabsHtml = `
+          <div class="flex border-b-2 border-slate-200 mb-3 bg-slate-100 rounded-t-2xl overflow-hidden">
+            <button onclick="switchDocTab('question')" class="flex-1 py-2.5 text-xs font-extrabold transition ${quizSession.activeDocTab === 'question' ? 'tab-active bg-white' : 'text-slate-500'}">
+              📝 問題・解答欄
+            </button>
+            <button onclick="switchDocTab('invoice')" class="flex-1 py-2.5 text-xs font-extrabold transition ${quizSession.activeDocTab === 'invoice' ? 'tab-active bg-white' : 'text-slate-500'}">
+              📄 仕入書(Invoice)
+            </button>
+            <button onclick="switchDocTab('tariff')" class="flex-1 py-2.5 text-xs font-extrabold transition ${quizSession.activeDocTab === 'tariff' ? 'tab-active bg-white' : 'text-slate-500'}">
+              📖 実行関税率表
+            </button>
+          </div>
+        `;
+      }
+
+      let invoicePanelHtml = '';
+      if (q.type === 'declaration' && quizSession.activeDocTab === 'invoice') {
+        const inv = q.invoiceData;
+        invoicePanelHtml = `
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 font-mono text-xs space-y-2.5 shadow-inner mb-4">
+            <div class="flex justify-between border-b-2 border-amber-200 pb-2">
+              <span class="font-extrabold text-sm text-slate-900">COMMERCIAL INVOICE</span>
+              <span class="text-slate-600 font-bold">No: ${inv.invoiceNo}</span>
+            </div>
+            <div><span class="text-slate-500 block text-[10px]">SHIPPER / EXPORTER:</span><strong>${inv.shipper}</strong></div>
+            <div><span class="text-slate-500 block text-[10px]">CONSIGNEE / IMPORTER:</span><strong>${inv.consignee}</strong></div>
+            <div class="flex justify-between bg-white p-2.5 rounded-xl border border-amber-200">
+              <span>TRADE TERMS:</span><strong class="text-rose-600">${inv.terms}</strong>
+            </div>
+            <div class="border-t-2 border-amber-200 pt-2">
+              <span class="text-slate-500 block text-[10px]">DESCRIPTION OF GOODS:</span>
+              <div class="font-extrabold text-sm text-indigo-900 mt-0.5">${inv.description}</div>
+              <div class="flex justify-between mt-2 text-slate-700 font-bold">
+                <span>QTY: ${inv.quantity}</span>
+                <span>UNIT: ${inv.unitPrice}</span>
+                <span class="text-rose-600">TOTAL: ${inv.totalAmount}</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="switchDocTab('question')" class="pop-btn w-full py-3 bg-slate-800 text-white text-xs font-extrabold rounded-2xl">問題・解答欄に戻る</button>
+        `;
+      }
+
+      let tariffPanelHtml = '';
+      if (q.type === 'declaration' && quizSession.activeDocTab === 'tariff') {
+        tariffPanelHtml = `
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 text-xs space-y-2 mb-4">
+            <div class="font-extrabold text-sky-900 border-b-2 border-sky-200 pb-1.5">📖 実行関税率表（抜粋）</div>
+            <div class="divide-y divide-sky-200">
+              ${q.tariffSnippet.map(row => `
+                <div class="py-2 flex gap-2.5">
+                  <span class="font-mono font-extrabold text-rose-600 shrink-0 w-24">${row.code}</span>
+                  <span class="text-slate-800 font-medium leading-snug">${row.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="switchDocTab('question')" class="pop-btn w-full py-3 bg-slate-800 text-white text-xs font-extrabold rounded-2xl">問題・解答欄に戻る</button>
+        `;
+      }
+
+      let inputAreaHtml = '';
+      if (quizSession.activeDocTab === 'question') {
+        if (q.type === 'choice' || q.type === 'declaration') {
+          inputAreaHtml = `
+            <div class="space-y-2.5 mt-4">
+              ${q.options.map((opt, idx) => {
+                let btnStyle = 'pop-card bg-white hover:bg-pink-50/40 text-slate-800';
+                let badge = `<span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>`;
+                
+                if (quizSession.answered) {
+                  if (idx === q.answerIndex) {
+                    btnStyle = 'bg-emerald-50 border-2 border-emerald-500 text-emerald-950 font-extrabold ring-4 ring-emerald-400/20';
+                    badge = `<span class="w-7 h-7 rounded-xl bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">✓</span>`;
+                  } else if (idx === quizSession.userAnswer) {
+                    btnStyle = 'bg-rose-50 border-2 border-rose-500 text-rose-950 font-bold';
+                    badge = `<span class="w-7 h-7 rounded-xl bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">✕</span>`;
+                  } else {
+                    btnStyle = 'bg-slate-50 border-2 border-slate-200 text-slate-400 opacity-65';
+                  }
+                }
+
+                return `
+                  <button onclick="submitChoiceAnswer(${idx})" ${quizSession.answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl transition flex items-start gap-3 ${btnStyle}">
+                    ${badge}
+                    <span class="text-sm leading-relaxed">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (q.type === 'calculation') {
+          const formattedDisplay = Number(quizSession.calcDisplay || 0).toLocaleString();
+          inputAreaHtml = `
+            <div class="mt-4 bg-gradient-to-b from-indigo-900 to-slate-900 rounded-3xl p-4 text-white shadow-lg border-2 border-indigo-400">
+              <div class="flex items-center justify-between text-xs text-indigo-200 font-bold mb-1.5">
+                <span>🧮 ポップ実務電卓</span>
+                <span>単位: ${q.unitLabel}</span>
+              </div>
+              <div class="bg-slate-950 border-2 border-indigo-500/60 rounded-2xl px-4 py-3 text-right font-mono text-2xl font-extrabold tracking-wider text-yellow-300 overflow-x-auto shadow-inner">
+                ${formattedDisplay} <span class="text-sm text-indigo-300 font-sans">${q.unitLabel}</span>
+              </div>
+
+              ${!quizSession.answered ? `
+                <div class="grid grid-cols-2 gap-2 mt-2.5">
+                  <button onclick="applyFloor(1000)" class="pop-btn bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold py-2 rounded-xl">
+                    ✂️ 1,000円未満切捨て
+                  </button>
+                  <button onclick="applyFloor(100)" class="pop-btn bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-extrabold py-2 rounded-xl">
+                    ✂️ 100円未満切捨て
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 mt-2.5 font-mono text-lg font-extrabold">
+                  ${['7','8','9','4','5','6','1','2','3','0','00','000'].map(key => `
+                    <button onclick="pressCalcKey('${key}')" class="pop-btn bg-indigo-800 hover:bg-indigo-700 text-white py-2.5 rounded-2xl border border-indigo-600">
+                      ${key}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-2.5">
+                  <button onclick="clearCalc()" class="pop-btn bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold py-3 rounded-2xl">
+                    C（クリア）
+                  </button>
+                  <button onclick="backspaceCalc()" class="pop-btn bg-slate-700 hover:bg-slate-600 text-white text-xs font-extrabold py-3 rounded-2xl">
+                    ⌫ 1文字消す
+                  </button>
+                  <button onclick="submitCalcAnswer()" class="pop-btn bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-sm font-extrabold py-3 rounded-2xl">
+                    決定！✨
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+      }
+
+      // 解説パネル（大当たり演出付き）
+      let explanationHtml = '';
+      if (quizSession.answered && quizSession.activeDocTab === 'question') {
+        explanationHtml = `
+          <div class="mt-5 rounded-3xl border-2 ${quizSession.isCorrect ? 'bg-gradient-to-br from-emerald-50 to-yellow-50 border-emerald-400 fever-glow' : 'bg-rose-50 border-rose-300'} p-4 space-y-3 shadow-md">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${quizSession.isCorrect ? '🎊' : '💡'}</span>
+                <span class="font-extrabold text-base ${quizSession.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${quizSession.isCorrect ? '大当たり！大正解！！' : '惜しい！解説をチェック'}
+                </span>
+              </div>
+              <span class="text-xs font-mono font-extrabold bg-white px-3 py-1 rounded-full border-2 border-slate-200 text-slate-800 shadow-sm">
+                ${q.type === 'calculation' ? `正答: ${q.correctAnswer.toLocaleString()}円` : `正答: ${q.answerIndex + 1}番`}
+              </span>
+            </div>
+
+            ${q.calcSteps ? `
+              <div class="bg-white rounded-2xl p-3 border-2 border-slate-100 space-y-1.5">
+                <div class="text-xs font-extrabold text-indigo-700 mb-1">📊 計算ステップ解説</div>
+                ${q.calcSteps.map(step => `
+                  <div class="flex justify-between text-xs py-1 border-b border-slate-100 last:border-0 ${step.type === 'total' ? 'font-extrabold text-rose-600 text-sm pt-1.5' : 'text-slate-600 font-medium'}">
+                    <span>${step.label}</span>
+                    <span class="font-mono">${step.value}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="text-xs text-slate-800 font-medium leading-relaxed bg-white/90 p-3.5 rounded-2xl border border-slate-200 whitespace-pre-line">
+              ${q.explanation}
+            </div>
+
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-indigo-800 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-100">
+              <span>⚖️ 根拠条文:</span>
+              <span>${q.legalBasis}</span>
+            </div>
+
+            <button onclick="nextQuestion()" class="pop-btn w-full py-3.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2">
+              <span>${quizSession.currentIndex + 1 < quizSession.questions.length ? '次の問題へGO！' : '結果発表を見る！'}</span>
+              <span>▶</span>
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between">
+          <button onclick="navigate('home')" class="text-xs font-extrabold text-slate-500 hover:text-rose-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm">
+            ← ホームへ戻る
+          </button>
+          <span class="text-xs font-extrabold bg-amber-300 text-slate-900 px-3.5 py-1 rounded-full shadow-sm">${progress}</span>
+        </div>
+
+        <div class="bg-white border-2 border-pink-100 rounded-3xl p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="${unit.color} text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${unit.emoji} ${unit.name}</span>
+              <span class="text-[11px] text-slate-500 font-bold">${q.subUnit}</span>
+            </div>
+            <button onclick="toggleBookmark('${q.id}')" class="w-8 h-8 rounded-full border-2 flex items-center justify-center text-sm ${hist.bookmarked ? 'bg-yellow-300 border-amber-400 text-amber-800 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-400'} transition" title="要復習ブックマーク">
+              ★
+            </button>
+          </div>
+
+          ${docTabsHtml}
+          ${invoicePanelHtml}
+          ${tariffPanelHtml}
+
+          ${quizSession.activeDocTab === 'question' ? `
+            <div class="text-sm text-slate-900 font-bold leading-relaxed whitespace-pre-line bg-slate-50/70 p-3.5 rounded-2xl border border-slate-100">
+              ${q.text}
+            </div>
+            ${inputAreaHtml}
+            ${explanationHtml}
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function switchDocTab(tab) {
+      SoundEngine.playClickSe();
+      quizSession.activeDocTab = tab;
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function pressCalcKey(key) {
+      SoundEngine.playClickSe();
+      if (quizSession.calcDisplay === '0') {
+        if (key === '0' || key === '00' || key === '000') return;
+        quizSession.calcDisplay = key;
+      } else {
+        if (quizSession.calcDisplay.length >= 12) return;
+        quizSession.calcDisplay += key;
+      }
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function clearCalc() {
+      SoundEngine.playClickSe();
+      quizSession.calcDisplay = '0';
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function backspaceCalc() {
+      SoundEngine.playClickSe();
+      if (quizSession.calcDisplay.length <= 1) {
+        quizSession.calcDisplay = '0';
+      } else {
+        quizSession.calcDisplay = quizSession.calcDisplay.slice(0, -1);
+      }
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function applyFloor(unitVal) {
+      SoundEngine.playClickSe();
+      const num = Number(quizSession.calcDisplay || 0);
+      const floored = Math.floor(num / unitVal) * unitVal;
+      quizSession.calcDisplay = String(floored);
+      showToast(`${unitVal.toLocaleString()}円未満を切り捨てました✂️`, 'info');
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function recordAnswer(q, isCorrect) {
+      quizSession.answered = true;
+      quizSession.isCorrect = isCorrect;
+      appState.todaySolved++;
+
+      // 正解・不正解のSE再生
+      if (isCorrect) {
+        SoundEngine.playSe();
+      } else {
+        SoundEngine.playWrongSe();
+      }
+
+      const prev = appState.history[q.id] || { bookmarked: false, intervalDays: 0 };
+      let nextInterval = 1;
+      if (isCorrect) {
+        if (prev.intervalDays === 0) nextInterval = 1;
+        else if (prev.intervalDays === 1) nextInterval = 3;
+        else if (prev.intervalDays === 3) nextInterval = 7;
+        else nextInterval = 14;
+      } else {
+        nextInterval = 1;
+      }
+
+      appState.history[q.id] = {
+        status: isCorrect ? 'correct' : 'wrong',
+        bookmarked: isCorrect ? prev.bookmarked : true,
+        lastAnswered: Date.now(),
+        intervalDays: nextInterval,
+        nextReview: Date.now() + nextInterval * 24 * 60 * 60 * 1000
+      };
+      saveState();
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function submitChoiceAnswer(idx) {
+      if (quizSession.answered) return;
+      const q = quizSession.questions[quizSession.currentIndex];
+      quizSession.userAnswer = idx;
+      recordAnswer(q, idx === q.answerIndex);
+    }
+
+    function submitCalcAnswer() {
+      if (quizSession.answered) return;
+      const q = quizSession.questions[quizSession.currentIndex];
+      const userNum = Number(quizSession.calcDisplay);
+      quizSession.userAnswer = userNum;
+      recordAnswer(q, userNum === q.correctAnswer);
+    }
+
+    function toggleBookmark(qId) {
+      SoundEngine.playClickSe();
+      const prev = appState.history[qId] || { status: 'unanswered', bookmarked: false };
+      prev.bookmarked = !prev.bookmarked;
+      appState.history[qId] = prev;
+      saveState();
+      showToast(prev.bookmarked ? '要復習リストに追加しました★' : '要復習リストから外しました');
+      renderQuiz(document.getElementById('main-content'));
+    }
+
+    function nextQuestion() {
+      SoundEngine.playClickSe();
+      if (quizSession.currentIndex + 1 < quizSession.questions.length) {
+        quizSession.currentIndex++;
+        quizSession.answered = false;
+        quizSession.userAnswer = null;
+        quizSession.isCorrect = false;
+        quizSession.calcDisplay = '0';
+        quizSession.activeDocTab = 'question';
+        renderQuiz(document.getElementById('main-content'));
+      } else {
+        SoundEngine.playSe();
+        showToast('ステージクリア！お疲れ様でした🎊', 'success');
+        navigate('stats');
+      }
+    }
+
+    // --- 5.3 成績・復習管理画面 ---
+    function renderStats(container) {
+      const dueQuestions = getDueReviewQuestions();
+
+      container.innerHTML = `
+        <div class="bg-white p-4 rounded-3xl border-2 border-pink-100 shadow-sm">
+          <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🏆</span> 成績レポート＆リベンジ帳
+          </h2>
+          <p class="text-xs font-bold text-slate-500 mt-1">各単元60%以上の合格ライン突破を目指そう！</p>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between border-b-2 border-slate-100 pb-2">
+            <span class="text-xs font-extrabold text-slate-700">単元別クリア率（合格ライン: 60%）</span>
+            <span class="text-[11px] text-emerald-500 font-extrabold">● 60%で合格圏！</span>
+          </div>
+          ${UNITS.map(unit => {
+            const stats = getUnitStats(unit.id);
+            return `
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="font-extrabold text-slate-800">${unit.emoji} ${unit.code} ${unit.name}</span>
+                  <span class="font-mono font-extrabold ${stats.rate >= 60 ? 'text-emerald-500' : 'text-slate-600'}">${stats.rate}% (${stats.correct}/${stats.total})</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden relative border border-slate-200">
+                  <div class="absolute top-0 bottom-0 left-[60%] w-0.5 bg-rose-400 z-10"></div>
+                  <div class="${stats.rate >= 60 ? 'bg-emerald-400' : unit.color} h-full rounded-full transition-all duration-500" style="width: ${stats.rate}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-900">📌 要復習・ブックマーク (${dueQuestions.length}件)</h3>
+            ${dueQuestions.length > 0 ? `<button onclick="startReviewSession()" class="pop-btn text-xs bg-rose-500 text-white font-extrabold px-3.5 py-1.5 rounded-full">まとめて復習！</button>` : ''}
+          </div>
+          ${dueQuestions.length === 0 ? `
+            <p class="text-xs font-bold text-slate-400 text-center py-6 bg-slate-50 rounded-2xl">現在、復習対象の問題はありません🎉</p>
+          ` : `
+            <div class="space-y-2.5">
+              ${dueQuestions.map(q => {
+                const u = UNITS.find(unit => unit.id === q.unitId);
+                return `
+                  <div onclick="initQuizSession('個別リベンジ', [QUESTIONS.find(x => x.id === '${q.id}')])" class="pop-card p-3 rounded-2xl bg-white cursor-pointer flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold ${u.lightBg} ${u.textColor} px-2.5 py-0.5 rounded-full">${u.emoji} ${u.name}</span>
+                      <p class="text-xs text-slate-800 font-bold line-clamp-1 mt-1">${q.text}</p>
+                    </div>
+                    <span class="text-xs text-rose-500 font-extrabold shrink-0 bg-rose-50 px-2.5 py-1 rounded-full">解く ▶</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- 5.4 サウンド設定・法改正情報画面 ---
+    function renderLawAndSettings(container) {
+      const bgmOptions = [
+        { id: 'gagaku', label: '⛩️ 厳かな雅楽・神殿風（デフォルト）' },
+        { id: 'rpg', label: '⚔️ 戦闘風RPG（疾走バトル）' },
+        { id: 'orchestra', label: '🎻 壮大なオーケストラ（弦楽・金管）' },
+        { id: 'cute', label: '🍬 可愛らしい音楽（軽快ポップ）' },
+        { id: 'pachinko', label: '🎰 パチンコ風（確変ハイテンション）' }
+      ];
+
+      const seOptions = [
+        { id: 'kyuin', label: '🚨 一発告知キュイン＆大当たり（定番）' },
+        { id: 'rainbow', label: '🌈 レインボー確変ファンファーレ' },
+        { id: 'impact', label: '⚡ 役者落下＆重音インパクト' },
+        { id: 'piropiro', label: '💫 高速連チャン・ピロピロ連打' },
+        { id: 'shinden', label: '✨ 神殿昇格・超激アツフラッシュ' }
+      ];
+
+      container.innerHTML = `
+        <div class="bg-white p-4 rounded-3xl border-2 border-pink-100 shadow-sm">
+          <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span>🎵</span> サウンド設定＆法改正ガイド
+          </h2>
+          <p class="text-xs font-bold text-slate-500 mt-1">お好みのBGMと正解時の激アツ効果音(SE)でテンションを上げよう！</p>
+        </div>
+
+        <!-- サウンドカスタマイズカード -->
+        <div class="bg-white border-2 border-purple-200 rounded-3xl p-4 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-purple-900">🎧 BGM設定（全5種類）</h3>
+            <button onclick="toggleBgmMute()" class="pop-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold ${SoundEngine.bgmEnabled ? 'bg-emerald-400 text-slate-950' : 'bg-slate-200 text-slate-600'}">
+              ${SoundEngine.bgmEnabled ? '🔊 BGM 再生中' : '🔇 BGM OFF'}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            ${bgmOptions.map(b => `
+              <button onclick="changeBgmType('${b.id}')" class="text-left px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border-2 transition flex items-center justify-between ${SoundEngine.currentBgm === b.id ? 'bg-purple-50 border-purple-500 text-purple-900' : 'bg-slate-50 border-slate-200 text-slate-600'}">
+                <span>${b.label}</span>
+                ${SoundEngine.currentBgm === b.id ? '<span class="text-purple-600">● 選択中</span>' : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="border-t-2 border-slate-100 pt-4 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-rose-900">🎉 正解時SE設定（全5種類）</h3>
+            <button onclick="toggleSeMute()" class="pop-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold ${SoundEngine.seEnabled ? 'bg-yellow-300 text-slate-950' : 'bg-slate-200 text-slate-600'}">
+              ${SoundEngine.seEnabled ? '🔊 SE ON' : '🔇 SE OFF'}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            ${seOptions.map(s => `
+              <div class="flex items-center gap-2">
+                <button onclick="changeSeType('${s.id}')" class="flex-1 text-left px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border-2 transition flex items-center justify-between ${SoundEngine.currentSe === s.id ? 'bg-rose-50 border-rose-500 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-600'}">
+                  <span>${s.label}</span>
+                  ${SoundEngine.currentSe === s.id ? '<span class="text-rose-600">●</span>' : ''}
+                </button>
+                <button onclick="SoundEngine.playSe('${s.id}')" class="pop-btn bg-amber-300 hover:bg-amber-200 text-slate-900 text-xs font-extrabold px-3 py-2.5 rounded-2xl shrink-0">
+                  鳴らす♪
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 試験日設定カード -->
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-800">🗓️ 目標試験日の設定</h3>
+          <div class="flex items-center gap-2">
+            <input type="date" id="exam-date-input" value="${appState.examDate}" class="flex-1 border-2 border-slate-200 rounded-2xl px-3 py-2 text-sm font-bold text-slate-800">
+            <button onclick="saveExamDate()" class="pop-btn bg-indigo-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl">保存</button>
+          </div>
+        </div>
+
+        <!-- 年度別法改正まとめ記事 -->
+        <div class="bg-white border-2 border-slate-200 rounded-3xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-300 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">重要チェック</span>
+            <h3 class="text-sm font-extrabold text-slate-900">令和8年度（2026年）関税改正ポイント</h3>
+          </div>
+          <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+            <div class="p-3 bg-sky-50 rounded-2xl border border-sky-200">
+              <strong class="text-sky-950 block mb-1">1. 経済連携協定（EPA）原産地手続のデジタル化・自己申告制度の拡充</strong>
+              <p>電子発給された原産地証明書の提出要件の緩和や、輸入者自己申告制度における確認書類の保存義務に関する規定が整理されています。</p>
+            </div>
+            <div class="p-3 bg-pink-50 rounded-2xl border border-pink-200">
+              <strong class="text-pink-950 block mb-1">2. 少額輸入貨物に対する課税・通関手続の見直し</strong>
+              <p>越境ECの増加に伴う少額貨物の通関適正化のため、輸入申告項目の明確化（通販貨物フラグ・プラットフォーム情報等）が出題の狙い目です。</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200">
+              <strong class="text-emerald-950 block mb-1">3. 外為法・安全保障貿易管理（キャッチオール規制）の厳格化</strong>
+              <p>機微技術の流出防止に向け、補完的輸出規制の対象品目やインフォーム要件に関する最新の輸出貿易管理令の改正点を確認しておきましょう。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button onclick="resetProgress()" class="w-full py-3 border-2 border-rose-200 bg-white text-rose-500 hover:bg-rose-50 text-xs font-extrabold rounded-2xl transition">
+            学習履歴データを初期化する
+          </button>
+        </div>
+      `;
+    }
+
+    function saveExamDate() {
+      SoundEngine.playClickSe();
+      const val = document.getElementById('exam-date-input').value;
+      if (val) {
+        appState.examDate = val;
+        saveState();
+        updateCountdown();
+        showToast('試験日を更新しました！', 'success');
+      }
+    }
+
+    function resetProgress() {
+      SoundEngine.playClickSe();
+      appState.history = {};
+      appState.todaySolved = 0;
+      saveState();
+      showToast('学習履歴をリセットしました', 'info');
+      renderLawAndSettings(document.getElementById('main-content'));
+    }
+
+    // ==========================================
+    // 7. 初期化実行
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateCountdown();
+      navigate('home');
+    });
+  </script>
+</body>
+</html>
